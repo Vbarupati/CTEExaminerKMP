@@ -45,21 +45,19 @@ class AppContainer(settings: ObservableSettings) {
     /** Session headers (UserId, SubsNum, api-version) added to every request after login. */
     private suspend fun buildSessionHeaders(): Map<String, String> {
         val headers = mutableMapOf("api-version" to "1.0")
-        val json = settingsStore.sessionJson.first()?.toJsonObjectOrNull() ?: run {
-            println("CTE_HEADERS: $headers (no session json)")
-            return headers
-        }
+        val json = settingsStore.sessionJson.first()?.toJsonObjectOrNull() ?: return headers
 
-        // subsNum / userProfileId may be top-level OR inside the merged "person" object
-        val person = json["person"] as? JsonObject
+        val person = json["person"] as? JsonObject      // ← add this line
 
-        (json.findString("userProfileId", "UserId") ?: person?.findString("userProfileId", "UserId"))
+        (json.findString("userProfileId", "UserId") ?: person?.findString(
+            "userProfileId",
+            "UserId"
+        ))
             ?.let { headers["UserId"] = it }
-
         (json.findString("subsNum", "SubsNum") ?: person?.findString("subsNum", "SubsNum"))
             ?.let { headers["SubsNum"] = it }
 
-        println("CTE_HEADERS: $headers")      // ← paste this after re-login
+        println("CTE_HEADERS: $headers")
         return headers
     }
 }

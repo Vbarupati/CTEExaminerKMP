@@ -45,7 +45,7 @@ class HomeStoreIos(private val store: HomeStore) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     val current: HomeState get() = store.state.value
     fun observe(onEach: (HomeState) -> Unit): Job = store.state.onEach { onEach(it) }.launchIn(scope)
-    fun scan(qrValue: String) = store.scan(qrValue)
+    fun scan(qrValue: String) = store.onScan(qrValue)   // ← was store.scan(qrValue)
     fun clearResult() = store.clearResult()
     fun logout(onDone: () -> Unit) = store.logout(onDone)
     fun dispose() { scope.cancel() }
