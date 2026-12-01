@@ -1,5 +1,8 @@
+
 import SwiftUI
 import SharedLogic
+
+// MARK: - Navigation Screens
 
 enum Screen {
     case login
@@ -7,15 +10,30 @@ enum Screen {
     case settings
 }
 
+// MARK: - App State
+
 @MainActor
 final class AppState: ObservableObject {
-    let container = IosContainer()          // shared DI graph (iOS storage + Ktor)
+
+    // Shared KMP dependency injection container
+    let container: IosContainer
 
     @Published var screen: Screen = .login
-    @Published var cameFromScan = false     // so Settings knows where "Back" returns
+    @Published var cameFromScan: Bool = false
 
-    func goToScan()  { screen = .scan }
-    func goToLogin() { screen = .login }
+    init() {
+        container = IosContainer()
+    }
+
+    // MARK: - Navigation
+
+    func goToScan() {
+        screen = .scan
+    }
+
+    func goToLogin() {
+        screen = .login
+    }
 
     func openSettings(fromScan: Bool) {
         cameFromScan = fromScan
