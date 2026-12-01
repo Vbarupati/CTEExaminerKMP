@@ -38,8 +38,8 @@ class LoginStoreIos(private val store: LoginStore) {
     val current: LoginState get() = store.state.value
     fun observe(onEach: (LoginState) -> Unit): Job = store.state.onEach { onEach(it) }.launchIn(scope)
 
-    fun onUsernameChange(username: String) = store.onUsernameChange(username)
-    fun onPasswordChange(password: String) = store.onPasswordChange(password)
+    fun onUsernameChange(value: String) = store.onUsernameChange(value)
+    fun onPasswordChange(value: String) = store.onPasswordChange(value)
     fun togglePasswordVisibility() = store.togglePasswordVisibility()
     fun login() = store.login()
 
@@ -52,7 +52,7 @@ class HomeStoreIos(private val store: HomeStore) {
     fun observe(onEach: (HomeState) -> Unit): Job = store.state.onEach { onEach(it) }.launchIn(scope)
     fun scan(qrValue: String) = store.onScan(qrValue)
     fun clearResult() = store.clearResult()
-    fun logout(onDone: () -> Unit = {}) { store.logout(); onDone() }   // ← store.logout() takes no args
+    fun logout(onDone: () -> Unit = {}) { store.logout(); onDone() }
     fun dispose() { scope.cancel() }
 }
 
