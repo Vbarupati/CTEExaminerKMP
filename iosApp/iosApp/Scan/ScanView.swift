@@ -54,8 +54,10 @@ struct ScanView: View {
                 set: { if !$0 { vm.clearResult() } }
             )) {
                 if let examinee = vm.state.examinee {
-                    ResultView(examinee: examinee, onScanNext: { vm.clearResult() })
-                }
+ResultView(
+    examinee: examinee,
+    onScanNext: { vm.clearResult() }
+)                }
             }
             .alert("Logout?", isPresented: $confirmLogout) {
                 Button("Cancel", role: .cancel) {}
