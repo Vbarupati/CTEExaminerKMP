@@ -37,7 +37,12 @@ class LoginStoreIos(private val store: LoginStore) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     val current: LoginState get() = store.state.value
     fun observe(onEach: (LoginState) -> Unit): Job = store.state.onEach { onEach(it) }.launchIn(scope)
+
+    fun onUsernameChange(username: String) = store.onUsernameChange(username)
+    fun onPasswordChange(password: String) = store.onPasswordChange(password)
+    fun togglePasswordVisibility() = store.togglePasswordVisibility()
     fun login() = store.login()
+
     fun dispose() { scope.cancel() }
 }
 
@@ -45,9 +50,9 @@ class HomeStoreIos(private val store: HomeStore) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     val current: HomeState get() = store.state.value
     fun observe(onEach: (HomeState) -> Unit): Job = store.state.onEach { onEach(it) }.launchIn(scope)
-    fun scan(qrValue: String) = store.onScan(qrValue)   // ← was store.scan(qrValue)
+    fun scan(qrValue: String) = store.onScan(qrValue)
     fun clearResult() = store.clearResult()
-    fun logout(onDone: () -> Unit) = store.logout(onDone)
+    fun logout(onDone: () -> Unit = {}) { store.logout(); onDone() }   // ← store.logout() takes no args
     fun dispose() { scope.cancel() }
 }
 
