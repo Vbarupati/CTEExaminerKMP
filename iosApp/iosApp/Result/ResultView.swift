@@ -195,7 +195,7 @@ private struct ResultContent: View {
                 StepRow(2, "Batch recorded", "Batch \(info.batchNumber ?? "—") is linked to the product record.", last: false)
                 StepRow(3, "Certificate generated", "The customer can scan the QR code to view the certificate page.", last: false)
                 StepRow(4, "Delivery status",
-                        (info.status?.isEmpty == false ? info.status! : "Status not available"), last: true)
+        (info.status.isEmpty == false ? info.status : "Status not available"), last: true)
             }
 
             // FOOTER
