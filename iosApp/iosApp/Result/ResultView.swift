@@ -125,7 +125,7 @@ private struct ResultContent: View {
             }
 
             // CERTIFICATE INTRO
-            WhiteCard {
+            ResultWhiteCard {
                 CapsLabel(verified ? "● CERTIFICATE VERIFIED" : "● NOT VERIFIED",
                           color: verified ? .brandOrange : .errorRed)
                 (Text("This asset is ").foregroundColor(.brandBlue)
@@ -141,7 +141,7 @@ private struct ResultContent: View {
             }
 
             // CERTIFICATE OF AUTHENTICITY
-            WhiteCard {
+            ResultWhiteCard {
                 CapsLabel("CERTIFICATE OF AUTHENTICITY", color: .brandOrange)
                 Text("Verified by the Trakaid Digital Trust Network")
                     .font(.system(size: 27, weight: .heavy)).foregroundColor(.brandBlue)
@@ -172,13 +172,13 @@ private struct ResultContent: View {
             InfoCardRow("Owner name", info.ownerName, "Product", info.product)
             InfoCardRow("Filled at", info.filledAt, "Batch number", info.batchNumber)
             InfoCardRow("Batch date", info.batchDate, "Expiry date", info.expiryDate)
-            InfoCard("Asset quality code", info.assetQualityCode).frame(maxWidth: .infinity)
+            ResultInfoCard("Asset quality code", info.assetQualityCode).frame(maxWidth: .infinity)
 
             // DELIVERY STATUS
             DeliveryStatusCard(status: info.status)
 
             // DIGITAL TRUST PROOF
-            WhiteCard {
+            ResultWhiteCard {
                 CapsLabel("DIGITAL TRUST PROOF", color: .brandOrange)
                 Text("What this certificate confirms").font(.system(size: 20, weight: .heavy)).foregroundColor(.brandBlue)
                 CheckLine("The asset number is linked to a specific product and owner record.")
@@ -188,7 +188,7 @@ private struct ResultContent: View {
             }
 
             // DIGITAL TRAIL
-            WhiteCard {
+            ResultWhiteCard {
                 CapsLabel("DIGITAL TRAIL", color: .brandOrange)
                 Text("Asset verification flow").font(.system(size: 20, weight: .heavy)).foregroundColor(.brandBlue)
                 StepRow(1, "Asset identified", "Asset number \(assetNo) is attached to the physical item.", last: false)
@@ -214,7 +214,7 @@ private struct AssetNotFoundContent: View {
     var body: some View {
         VStack(spacing: 14) {
             HStack { BrandLogo(); Spacer(); VerificationPill(verified: false) }
-            WhiteCard {
+            ResultWhiteCard {
                 CapsLabel("● NOT VERIFIED", color: .errorRed)
                 (Text("This asset is ").foregroundColor(.brandBlue)
                  + Text("not verified").foregroundColor(.errorRed)
@@ -274,7 +274,7 @@ private struct VerificationPill: View {
     }
 }
 
-private struct WhiteCard<Content: View>: View {
+private struct ResultWhiteCard<Content: View>: View {
     @ViewBuilder let content: Content
     var body: some View {
         VStack(alignment: .leading, spacing: 12) { content }
@@ -300,13 +300,13 @@ private struct InfoCardRow: View {
     init(_ l1: String, _ v1: String?, _ l2: String, _ v2: String?) { self.l1=l1; self.v1=v1; self.l2=l2; self.v2=v2 }
     var body: some View {
         HStack(spacing: 12) {
-            InfoCard(l1, v1).frame(maxWidth: .infinity)
-            InfoCard(l2, v2).frame(maxWidth: .infinity)
+            ResultInfoCard(l1, v1).frame(maxWidth: .infinity)
+            ResultInfoCard(l2, v2).frame(maxWidth: .infinity)
         }
     }
 }
 
-private struct InfoCard: View {
+private struct ResultInfoCard: View {
     let label: String, value: String?
     init(_ label: String, _ value: String?) { self.label = label; self.value = value }
     var body: some View {
