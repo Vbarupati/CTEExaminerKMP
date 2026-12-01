@@ -13,6 +13,6 @@ final class SettingsViewModel: ObservableObject {
     func changeBaseUrl(_ url: String) {
         let trimmed = url.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else { return }
-        settings.setBaseUrl(url: trimmed)
+        settings.setBaseUrl(url: trimmed) { _ in }   // ← pass the onDone callback
     }
 }
