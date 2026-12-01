@@ -16,6 +16,6 @@ final class ResultViewModel: ObservableObject {
             self?.errorMessage = s.errorMessage
         }
     }
-    func lookup(_ code: String) { store.onScan(scannedValue: code) }
+func lookup(_ code: String) { store.scan(qrValue: code) }
     func clear()                { store.clearResult() }
 }
