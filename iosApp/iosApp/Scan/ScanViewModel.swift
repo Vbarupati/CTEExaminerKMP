@@ -8,10 +8,14 @@ final class ScanViewModel: ObservableObject {
     @Published var state: HomeState
 
     private let store: HomeStoreIos
+    let container: IosContainer
+
+    private(set) var lastScannedCode: String?
 
     init(container: IosContainer) {
-        let homeStore = container.makeHomeStore()
+        self.container = container
 
+        let homeStore = container.makeHomeStore()
         self.store = homeStore
         self.state = homeStore.current
 
@@ -25,11 +29,19 @@ final class ScanViewModel: ObservableObject {
     }
 
     func onScan(_ code: String) {
-        store.scan(qrValue: code)
+        let trimmedCode = code.trimmingCharacters(
+            in: .whitespacesAndNewlines
+        )
+
+        guard !trimmedCode.isEmpty else { return }
+
+        lastScannedCode = trimmedCode
+        store.scan(qrValue: trimmedCode)
     }
 
     func clearResult() {
         store.clearResult()
+        lastScannedCode = nil
     }
 
     func logout() {
