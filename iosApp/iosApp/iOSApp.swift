@@ -12,7 +12,6 @@ struct iOSApp: App {
         }
     }
 }
-
 // MARK: - Navigation targets
 
 enum Screen {
