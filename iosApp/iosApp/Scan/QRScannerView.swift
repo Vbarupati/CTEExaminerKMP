@@ -22,6 +22,11 @@ final class ScannerVC: UIViewController, AVCaptureMetadataOutputObjectsDelegate 
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .black
+
+        // No camera hardware (e.g. iOS Simulator / Appetize) — skip all camera APIs
+        // so the app never requests access or crashes. Manual entry is used instead.
+        guard AVCaptureDevice.default(for: .video) != nil else { return }
+
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized:
             configure()
